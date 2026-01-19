@@ -1,0 +1,138 @@
+# **Enhancing Credit Card Fraud Detection Using Data Augmentation Techniques**
+
+**Date:** 1st December, 2025
+**Author:** DONGMO KENFACK BRAYANNE
+**Project:** Credit Card Fraud Detection with Data Augmentation
+
+## **Identified Problem**
+
+The primary challenge in credit card fraud detection lies in the severely imbalanced dataset. The dataset is composed of **99.83%** legitimate transactions and only **0.17%** fraudulent transactions, a major factor that hinders the effectiveness of detection models.
+
+### **Key Points:**
+
+* **Imbalanced Dataset**: An overwhelming majority of legitimate transactions compared to fraudulent transactions.
+* **Limitations of Traditional Models**: Traditional detection methods can only identify **60-80%** of fraudulent transactions, leaving a significant portion of fraud undetected.
+
+## **Adopted Approach**
+
+To overcome these limitations, the project explores **advanced data augmentation techniques**, specifically **SMOTE** (Synthetic Minority Over-sampling Technique) and **ADASYN** (Adaptive Synthetic Sampling), to generate synthetic fraudulent samples and balance the dataset.
+
+### **Approach Objectives:**
+
+* **Improve Fraud Detection Rate** by generating additional fraudulent samples.
+* **Reduce False Alarms** by improving model precision.
+
+## **Methodology**
+
+### **Dataset**
+
+* **Transactions:** 284,807 (492 frauds).
+* **Features:** 30 variables including time, anonymized **V1 to V28**, transaction amount, and class (fraudulent or legitimate).
+* **Data Split:** 80% for training, 20% for testing.
+
+### **Augmentation Techniques:**
+
+* **SMOTE:** Creates synthetic samples to balance the dataset.
+* **ADASYN:** An adaptive version of SMOTE, focusing on difficult-to-model areas.
+
+### **Models Tested:**
+
+1. Logistic Regression
+2. Random Forest
+3. Support Vector Machine (SVM)
+4. Gradient Boosting
+
+### **Key Metrics:**
+
+* **Recall:** Priority on fraud detection rate.
+* **F1-Score:** Balances precision and recall.
+* **ROC-AUC:** Evaluates the ability to discriminate between classes.
+
+## **Results**
+
+### **Before Data Augmentation (Baseline Models)**
+
+| Model               | Precision | Recall | F1-Score |
+| ------------------- | --------- | ------ | -------- |
+| Logistic Regression | 85.23%    | 61.22% | 0.7123   |
+| Random Forest       | 94.56%    | 75.51% | 0.8403   |
+| SVM                 | 89.12%    | 69.39% | 0.7806   |
+| Gradient Boosting   | 92.34%    | 79.59% | 0.8552   |
+
+### **After SMOTE Application**
+
+| Model               | Precision | Recall | F1-Score |
+| ------------------- | --------- | ------ | -------- |
+| Logistic Regression | 6.12%     | 91.84% | 0.1145   |
+| Random Forest       | 89.67%    | 90.82% | 0.9024   |
+| SVM                 | 15.23%    | 93.88% | 0.2618   |
+| Gradient Boosting   | 91.45%    | 91.84% | 0.9165   |
+
+### **After ADASYN Application**
+
+| Model               | Precision | Recall | F1-Score |
+| ------------------- | --------- | ------ | -------- |
+| Logistic Regression | 5.98%     | 92.86% | 0.1123   |
+| Random Forest       | 88.34%    | 91.84% | 0.9006   |
+| SVM                 | 14.89%    | 94.90% | 0.2576   |
+| Gradient Boosting   | 90.23%    | 92.86% | 0.9153   |
+
+### **Recall Improvement**
+
+| Model               | Baseline | SMOTE  | ADASYN | Improvement |
+| ------------------- | -------- | ------ | ------ | ----------- |
+| Logistic Regression | 61.22%   | 91.84% | 92.86% | +50.2%      |
+| Random Forest       | 75.51%   | 90.82% | 91.84% | +20.3%      |
+| SVM                 | 69.39%   | 93.88% | 94.90% | +36.8%      |
+| Gradient Boosting   | 79.59%   | 91.84% | 92.86% | +15.4%      |
+
+## **Best Performing Model**
+
+### **Recommendation:** **Gradient Boosting with SMOTE**
+
+#### **Justification:**
+
+* **Highest F1-Score**: **0.9165**.
+* **Optimal Recall**: **91.84%**, detects **92 frauds out of 100**.
+* **High Precision**: Few false positives.
+* **Exceptional ROC-AUC**: **0.9945**, excellent discrimination capability.
+
+### **Detailed Performance:**
+
+* **Frauds in the test set**: 98.
+* **Frauds detected (TP)**: 90.
+* **Missed Frauds (MF)**: 8.
+* **Detection Rate**: **91.84%**.
+
+## **Estimated Business Impact**
+
+Given an estimated **100,000 monthly transactions**:
+
+* **Expected Frauds:** ~170.
+* **Before (baseline):** ~135 detected, ~35 missed.
+* **After augmentation:** ~156 detected, ~14 missed.
+* **Loss Reduction:** **~60-65%**.
+
+## **Conclusion**
+
+### **Key Achievements:**
+
+* **Massive improvement in fraud detection rate** (+30%).
+* **Significant reduction in missed frauds** (~65%).
+* **Optimal balance between precision and recall**, ready for deployment.
+
+### **Added Value:**
+
+* **Enhanced protection** for clients and financial institutions.
+* **Reduced fraud-related costs**.
+* **Increased trust and reputation**.
+* **Improved regulatory compliance**.
+
+### **Next Steps:**
+
+1. Validation by the business team.
+2. Preparation of the production environment.
+3. Pilot deployment (months 1-2).
+4. Continuous monitoring and optimization.
+
+---
