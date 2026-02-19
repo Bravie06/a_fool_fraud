@@ -1,0 +1,33 @@
+rules:
+  critical_keywords:
+    - pattern: "cannibalisation"
+      priority: "CRITICAL"
+      tag: "CANNIBALISATION"
+      action_hint: "Check specific site for source of cannibalisation"
+
+    - pattern: "site swapped"
+      priority: "HIGH"
+      tag: "SWAPPED"
+      action_hint: "Verify swap authorization"
+
+    - pattern: "security incident"
+      priority: "CRITICAL"
+      tag: "SECURITY"
+      action_hint: "Escalate to security team"
+
+  classification_rules:
+    - pattern: "spare.*ETD|ETD.*spare"
+      category: "LOGISTICS"
+      rca_hint: "Spare part pending"
+
+    - pattern: "repeated|chronic|recurring"
+      category: "CHRONIC"
+      rca_hint: "Repeated failure"
+
+  vendor_specific:
+    Huawei:
+      - pattern: "ODU.*faulty"
+        component: "ODU"
+    Nokia:
+      - pattern: "power module"
+        component: "Power"
