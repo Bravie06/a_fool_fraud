@@ -1,0 +1,6 @@
+Site Name,Code,Cluster,Topology,Region,City,NUR_1,NUR_2,Day1,Day2,Day3,Day4,Day5,Day6,Day7,Vendor,Concatenated Info,RCA,Action Plan,ETR,Owner,Status
+Site_A,S001,C1,Ring,North,City_X,0,0,0,0,0,0,0,0,0,Huawei,"09/01/2026 : ODU board 3DB29208AA faulty, spare needed. 10/01/2026: Spare ordered.",Hardware Failure - ODU,Replace ODU board 3DB29208AA,15/01/2026,Field Ops,Closed
+Site_B,S002,C1,Star,North,City_Y,0,0,0,0,0,0,0,0,0,Huawei,Fault on ODU unit 3DB29208AA. Requesting spare part replacement.,Hardware Failure - ODU,Replace ODU board 3DB29208AA,16/01/2026,Field Ops,Closed
+Site_C,S003,C2,Ring,South,City_Z,1,0,10,10,10,10,10,10,10,Nokia,Site down due to cannibalisation of power module for Site_D. Waiting for replacement.,,,,,
+Site_D,S004,C2,Chain,South,City_W,0,0,0,0,0,0,0,0,0,Huawei,12/02/2026: ODU 3DB29208AA is defective. Please send spare.,,,,,
+Site_E,S005,C3,Mesh,East,City_V,0,0,0,0,0,0,0,0,0,ZTE,01/03/2026: Issue detected. 02/03/2026: Team dispatched. ETD for spare is 05/03/2026. Update: New ETD 07/03/2026.,,,,,
